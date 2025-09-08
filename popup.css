@@ -1,0 +1,164 @@
+body{
+  font-family:Inter, system-ui, 'Segoe UI', Roboto, Arial, sans-serif;
+  min-width:340px;
+  padding:16px;
+  color:#111;
+  background:transparent;
+  margin:0;
+}
+
+h1{
+  font-size:20px;
+  margin:0 0 16px 0;
+  font-weight:600;
+  color:#0f172a;
+}
+
+.controls{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  background:#fff;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 8px 32px rgba(0,0,0,0.12);
+}
+
+.section{
+  border-bottom:1px solid #f1f5f9;
+  padding-bottom:16px;
+}
+
+.section:last-child{
+  border-bottom:none;
+  padding-bottom:0;
+}
+
+.section h3{
+  font-size:14px;
+  font-weight:600;
+  color:#475569;
+  margin:0 0 12px 0;
+  text-transform:uppercase;
+  letter-spacing:0.5px;
+}
+
+.section-content{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.control-group{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+
+.control-group label{
+  font-size:13px;
+  font-weight:500;
+  color:#64748b;
+}
+
+.zoom-controls{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+button{
+  padding:10px 16px;
+  border-radius:8px;
+  border:1px solid #e2e8f0;
+  background:#f8fafc;
+  color:#0f172a;
+  cursor:pointer;
+  transition:all 0.15s ease;
+  font-size:14px;
+  font-weight:500;
+}
+
+button:hover{
+  background:#f1f5f9;
+  border-color:#cbd5e1;
+}
+
+button.secondary{
+  background:#fff;
+  border:1px solid #cbd5e1;
+}
+
+button.size-btn{
+  padding:6px 12px;
+  font-size:16px;
+  min-width:32px;
+  font-weight:600;
+}
+
+button.popup{
+  background:#10b981;
+  color:#fff;
+  border:1px solid #059669;
+}
+
+button.popup:hover{
+  background:#059669;
+}
+
+button.toggle.active{
+  background:#2563eb;
+  color:#fff;
+  border:1.5px solid #1d4ed8;
+  box-shadow:0 2px 8px rgba(37,99,235,0.15);
+}
+
+button.full-width{
+  width:100%;
+  justify-content:center;
+}
+
+input[type=range]{
+  cursor:pointer;
+  flex:1;
+  height:6px;
+  border-radius:3px;
+  background:#e2e8f0;
+  outline:none;
+}
+
+input[type=range]::-webkit-slider-thumb{
+  appearance:none;
+  width:16px;
+  height:16px;
+  border-radius:50%;
+  background:#2563eb;
+  cursor:pointer;
+  border:2px solid #fff;
+  box-shadow:0 2px 4px rgba(0,0,0,0.1);
+}
+
+select{
+  font-family:inherit;
+  font-size:13px;
+  padding:8px 12px;
+  border:1px solid #e2e8f0;
+  border-radius:6px;
+  background:#f8fafc;
+  color:#0f172a;
+  cursor:pointer;
+}
+
+select:focus, input:focus{
+  outline:none;
+  border-color:#2563eb;
+  box-shadow:0 0 0 3px rgba(37,99,235,0.1);
+}
+
+.hint{
+  display:block;
+  margin-top:16px;
+  color:#64748b;
+  font-size:12px;
+  text-align:center;
+}

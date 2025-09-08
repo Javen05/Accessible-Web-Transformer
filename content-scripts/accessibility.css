@@ -1,0 +1,174 @@
+/* Accessibility helper CSS - injected via content scripts or included by users
+ *
+ * IMPORTANT NOTES:
+ * - High contrast mode is now more selective to preserve images and buttons
+ * - Colorblind mode now provides ASSISTANCE (not simulation) to help users distinguish colors
+ * - Multiple colorblind types supported: general enhancement, protanopia, deuteranopia, tritanopia
+ * - Both modes use !important to override site styles, but are more conservative
+ * - Future improvements could include user preference for colorblind type
+ */
+@font-face {
+  font-family: 'OpenDyslexicLocal';
+  src: local('OpenDyslexic'), local('OpenDyslexic-Regular');
+}
+.acc-ext-dyslexic, .acc-ext-dyslexic * {
+  font-family: 'OpenDyslexicLocal', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial !important;
+  letter-spacing: 0.02em !important;
+  line-height: 1.6 !important;
+}
+
+/* High Contrast Mode - Intelligent and non-disruptive */
+.acc-ext-high-contrast {
+  /* Apply to body/html for overall dark theme */
+  background: #000 !important;
+  color: #fff !important;
+}
+
+/* Smart high contrast - preserve layout while ensuring readability */
+.acc-ext-high-contrast *:not(img):not(video):not(canvas):not(svg):not(button):not(input):not(select):not(textarea):not([role="button"]):not(.acc-ext-preserve) {
+  /* Only override backgrounds that are light/problematic */
+  background: transparent !important;
+  color: #fff !important;
+  border-color: #fff !important;
+  box-shadow: none !important;
+}
+
+/* Ensure text readability on dark backgrounds */
+.acc-ext-high-contrast p, .acc-ext-high-contrast h1, .acc-ext-high-contrast h2,
+.acc-ext-high-contrast h3, .acc-ext-high-contrast h4, .acc-ext-high-contrast h5,
+.acc-ext-high-contrast h6, .acc-ext-high-contrast span, .acc-ext-high-contrast div,
+.acc-ext-high-contrast article, .acc-ext-high-contrast section, .acc-ext-high-contrast main {
+  color: #fff !important;
+}
+
+/* Preserve interactive elements with proper contrast */
+.acc-ext-high-contrast button,
+.acc-ext-high-contrast input,
+.acc-ext-high-contrast select,
+.acc-ext-high-contrast textarea,
+.acc-ext-high-contrast [role="button"] {
+  background: #333 !important;
+  color: #fff !important;
+  border: 2px solid #fff !important;
+}
+
+/* Handle links properly */
+.acc-ext-high-contrast a {
+  color: #4ade80 !important; /* Light green for visibility */
+  text-decoration: underline !important;
+}
+
+.acc-ext-high-contrast a:hover {
+  color: #22c55e !important;
+}
+
+/* Preserve images but ensure they have visible borders if needed */
+.acc-ext-high-contrast img {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Handle form elements */
+.acc-ext-high-contrast input[type="text"],
+.acc-ext-high-contrast input[type="email"],
+.acc-ext-high-contrast input[type="password"],
+.acc-ext-high-contrast textarea {
+  background: #111 !important;
+  color: #fff !important;
+  border: 2px solid #666 !important;
+}
+
+.acc-ext-high-contrast input[type="text"]:focus,
+.acc-ext-high-contrast input[type="email"]:focus,
+.acc-ext-high-contrast input[type="password"]:focus,
+.acc-ext-high-contrast textarea:focus {
+  border-color: #4ade80 !important;
+  outline: 2px solid #4ade80 !important;
+}
+
+/* Handle navigation and structural elements more carefully */
+.acc-ext-high-contrast nav,
+.acc-ext-high-contrast header,
+.acc-ext-high-contrast footer {
+  background: #111 !important;
+  border-bottom: 1px solid #333 !important;
+}
+
+/* Ensure proper contrast for focus states */
+.acc-ext-high-contrast *:focus {
+  outline: 3px solid #4ade80 !important;
+  outline-offset: 2px !important;
+}
+
+/* Preserve image visibility in high contrast mode */
+.acc-ext-high-contrast img {
+  background: transparent !important;
+  border: 1px solid #fff !important;
+}
+
+/* Ensure buttons remain visible */
+.acc-ext-high-contrast button,
+.acc-ext-high-contrast input,
+.acc-ext-high-contrast select,
+.acc-ext-high-contrast textarea,
+.acc-ext-high-contrast [role="button"] {
+  background: #333 !important;
+  color: #fff !important;
+  border: 2px solid #fff !important;
+}
+
+/* focus ring improvements */
+.acc-ext-high-contrast *:focus, .acc-ext-dyslexic *:focus {
+  outline: 3px solid #ffd54f !important;
+  outline-offset: 2px !important;
+}
+
+/* Colorblind ASSISTANCE filters - help users distinguish colors better */
+.acc-ext-colorblind {
+  filter: url(#acc-ext-colorblind-enhance) !important;
+}
+
+/* Specific colorblind type assistance */
+.acc-ext-colorblind-protanopia {
+  filter: url(#acc-ext-daltonize-protanopia) !important;
+}
+
+.acc-ext-colorblind-deuteranopia {
+  filter: url(#acc-ext-daltonize-deuteranopia) !important;
+}
+
+.acc-ext-colorblind-tritanopia {
+  filter: url(#acc-ext-daltonize-tritanopia) !important;
+}
+
+/* Apply to content areas but avoid structural elements that might break layout */
+.acc-ext-colorblind main,
+.acc-ext-colorblind article,
+.acc-ext-colorblind section,
+.acc-ext-colorblind div:not(.sidebar):not(.navbar):not(.nav):not(.menu):not(.header):not(.footer):not(.modal):not(.popup) {
+  filter: url(#acc-ext-colorblind-enhance) !important;
+}
+
+/* Apply to text elements specifically for better readability */
+.acc-ext-colorblind p,
+.acc-ext-colorblind h1, .acc-ext-colorblind h2, .acc-ext-colorblind h3,
+.acc-ext-colorblind h4, .acc-ext-colorblind h5, .acc-ext-colorblind h6,
+.acc-ext-colorblind span, .acc-ext-colorblind a,
+.acc-ext-colorblind li, .acc-ext-colorblind td, .acc-ext-colorblind th {
+  filter: url(#acc-ext-colorblind-enhance) !important;
+}
+
+/* Alternative: Less aggressive colorblind mode - only apply to body */
+.acc-ext-colorblind-light body {
+  filter: url(#acc-ext-daltonize-protanopia) !important;
+}
+
+/* Ensure interactive elements remain accessible */
+.acc-ext-colorblind button:hover,
+.acc-ext-colorblind a:hover,
+.acc-ext-colorblind [role="button"]:hover {
+  opacity: 0.8 !important;
+}
+
+/* Zoom wrapper fallback when transform isn't desired */
+/* zoom is applied inline via documentElement style */
