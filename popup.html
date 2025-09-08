@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Accessible Web</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h1>Accessible Web</h1>
+  <div class="controls">
+
+    <!-- Text & Reading Section -->
+    <div class="section">
+      <h3>Text & Reading</h3>
+      <div class="section-content">
+        <div class="control-group">
+          <button id="dyslexic" class="toggle">Dyslexic font</button>
+          <button id="contrast" class="toggle">High contrast</button>
+        </div>
+        <div class="control-group">
+          <label>Text size</label>
+          <div class="zoom-controls">
+            <button id="zoomOut" class="size-btn">-</button>
+            <input id="zoomSlider" type="range" min="0.6" max="2" step="0.1" value="1">
+            <button id="zoomIn" class="size-btn">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Color Vision Section -->
+    <div class="section">
+      <h3>Color Vision</h3>
+      <div class="section-content">
+        <div class="control-group">
+          <button id="colorblind" class="toggle">Colorblind assistance</button>
+        </div>
+        <div class="control-group">
+          <label for="colorblindType">Type:</label>
+          <select id="colorblindType">
+            <option value="enhance">General enhancement</option>
+            <option value="protanopia">Red-green (protanopia)</option>
+            <option value="deuteranopia">Red-green (deuteranopia)</option>
+            <option value="tritanopia">Blue-yellow (tritanopia)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Audio Section -->
+    <div class="section">
+      <h3>Audio</h3>
+      <div class="section-content">
+        <div class="control-group">
+          <button id="tts">Read selection</button>
+          <button id="stopTts">Stop</button>
+        </div>
+        <div class="control-group">
+          <label for="ttsRate">TTS speed:</label>
+          <input id="ttsRate" type="range" min="0.5" max="2" step="0.1" value="1">
+        </div>
+      </div>
+    </div>
+
+    <!-- Tools Section -->
+    <div class="section">
+      <h3>Tools</h3>
+      <div class="section-content">
+        <button id="reader" class="popup full-width">📖 Reader Mode (New Tab)</button>
+      </div>
+    </div>
+
+    <!-- Settings Section -->
+    <div class="section">
+      <div class="section-content">
+        <button id="applyAll" class="toggle full-width">Apply to all sites</button>
+      </div>
+    </div>
+
+  </div>
+  <small class="hint">Preferences saved per-site • Shortcut: Ctrl+Shift+Y</small>
+  <script src="popup.js"></script>
+</body>
+</html>

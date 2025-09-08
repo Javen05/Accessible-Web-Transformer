@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "Accessible Web Transformer",
+  "version": "0.1.0",
+  "description": "Transforms websites to improve accessibility: dyslexia-friendly text, high contrast, magnifier and text-to-speech.",
+  "permissions": [
+    "storage",
+    "scripting",
+    "activeTab",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+  "content-scripts/accessibility.css",
+  "content-scripts/fonts/*",
+  "content-scripts/readability.bundle.js",
+  "content-scripts/readerMode.js"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon128.svg",
+      "32": "icons/icon128.svg",
+      "48": "icons/icon128.svg",
+      "128": "icons/icon128.svg"
+    }
+  },
+  "icons": {
+    "16": "icons/icon128.svg",
+    "32": "icons/icon128.svg",
+    "48": "icons/icon128.svg",
+    "128": "icons/icon128.svg"
+  }
+  ,
+  "commands": {
+    "open-accessible-popup": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Y"
+      },
+      "description": "Open Accessible Web popup"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Accessible Web - Options</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <h1>Accessible Web - Options</h1>
+  <label><input type="checkbox" id="autoApply"> Auto-apply saved prefs on page load</label>
+
+  <section>
+    <h2>Per-site presets</h2>
+    <div>
+      <input id="siteOrigin" placeholder="https://example.com" style="width:60%" />
+      <select id="presetSelect">
+        <option value="">-- choose preset --</option>
+        <option value="dyslexic">Dyslexic</option>
+        <option value="highContrast">High Contrast</option>
+        <option value="dyslexic+highContrast">Dyslexic + High Contrast</option>
+      </select>
+      <button id="savePreset">Save</button>
+    </div>
+
+    <h3>Saved presets</h3>
+    <ul id="savedList"></ul>
+  </section>
+
+  <section>
+    <h2>Import / Export</h2>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button id="exportBtn">Export prefs</button>
+      <button id="importBtn">Import prefs</button>
+      <input id="importFile" type="file" accept="application/json" style="display:none" />
+    </div>
+  </section>
+  <section>
+    <h2>Advanced features</h2>
+    <label><input type="checkbox" id="featureOCR"> Enable OCR (Tesseract) (placeholder)</label>
+    <label><input type="checkbox" id="featureSumm"> Enable Summarization (placeholder)</label>
+  </section>
+
+  <script src="options.js"></script>
+</body>
+</html>
